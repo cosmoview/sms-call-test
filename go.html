@@ -64,12 +64,14 @@ var IS_MOBILE=IS_IOS||/Android|Mobi/i.test(UA);
 
 if(IS_MOBILE){
   // ===== 모바일: 기존 동작 그대로 =====
-  var ios="sms:15321000&body="+e, and="sms:15321000?body="+e;
+  // 공통 형식(?body=)을 기본으로 사용 — iPhone·Android 실기기 확인 완료
+  // 백업: iOS 전용 형식(&body=) — 공통 형식이 안 되는 기기 대비
+  var common="sms:15321000?body="+e, backup="sms:15321000&body="+e;
   document.getElementById("t").textContent=body;
   var go=document.getElementById("go"), alt=document.getElementById("alt");
-  go.href=IS_IOS?ios:and;
-  alt.href=IS_IOS?and:ios;
-  alt.textContent=IS_IOS?"안 열리면: Android 형식으로 열기":"안 열리면: iOS 형식으로 열기";
+  go.href=common;
+  alt.href=backup;
+  alt.textContent="안 열리면: 다른 형식으로 열기";
   setTimeout(function(){location.href=go.href;},300);
 }else{
   // ===== PC: 자동 이동 없이 안내 + 현재 주소 QR =====
