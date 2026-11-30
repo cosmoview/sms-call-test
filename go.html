@@ -64,7 +64,7 @@ var IS_MOBILE=IS_IOS||/Android|Mobi/i.test(UA);
 
 if(IS_MOBILE){
   // ===== 모바일: 기존 동작 그대로 =====
-  var ios="sms:15321000&body="+e, and="sms:15321000?&body="+e;
+  var ios="sms:15321000&body="+e, and="sms:15321000?body="+e;
   document.getElementById("t").textContent=body;
   var go=document.getElementById("go"), alt=document.getElementById("alt");
   go.href=IS_IOS?ios:and;
